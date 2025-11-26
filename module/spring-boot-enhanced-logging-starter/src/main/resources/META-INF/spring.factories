@@ -1,0 +1,25 @@
+# Spring Boot Auto Configuration
+# 增强日志Starter自动配置注册文件
+
+# 自动配置类
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.example.enhancedlogging.config.EnhancedLoggingAutoConfiguration
+
+# 配置属性类
+org.springframework.boot.context.properties.ConfigurationProperties=\
+com.example.enhancedlogging.config.EnhancedLoggingProperties
+
+# 日志格式化器
+com.example.enhancedlogging.formatter.LogFormatter=\
+com.example.enhancedlogging.formatter.DefaultJsonLogFormatter,\
+com.example.enhancedlogging.formatter.DefaultTextLogFormatter
+
+# 敏感字段脱敏器
+com.example.enhancedlogging.masker.SensitiveFieldMasker=\
+com.example.enhancedlogging.masker.DefaultSensitiveFieldMasker
+
+# 日志输出目标
+com.example.enhancedlogging.output.LogWriter=\
+com.example.enhancedlogging.output.ConsoleLogWriter,\
+com.example.enhancedlogging.output.FileLogWriter,\
+com.example.enhancedlogging.output.HttpLogSender

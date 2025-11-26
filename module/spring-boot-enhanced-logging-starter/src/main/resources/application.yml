@@ -1,0 +1,94 @@
+# Spring Boot Enhanced Logging Starter 配置示例
+# 增强日志子系统配置
+
+spring:
+  application:
+    name: enhanced-logging-demo
+
+# 增强日志配置
+enhanced:
+  logging:
+    # 是否启用增强日志功能
+    enabled: true
+    
+    # 控制台输出配置
+    console:
+      enabled: true
+      # 输出格式: json, text
+      format: text
+      # 是否使用彩色输出
+      use-color: true
+      # 错误日志是否使用错误流输出
+      use-error-stream-for-errors: true
+    
+    # 文件输出配置
+    file:
+      enabled: true
+      # 日志文件路径
+      path: ./logs
+      # 日志文件前缀
+      prefix: application
+      # 是否按日滚动
+      daily-rolling: true
+      # 输出格式: json, text
+      format: json
+    
+    # HTTP推送配置
+    http:
+      enabled: false
+      # HTTP端点地址
+      endpoint: http://localhost:8080/api/logs
+      # API密钥
+      api-key: your-api-key
+      # 超时时间（毫秒）
+      timeout: 5000
+      # 重试次数
+      retry-count: 3
+      # 是否异步发送
+      async: true
+      # 输出格式: json, text
+      format: json
+    
+    # MDC自动注入配置
+    mdc:
+      enabled: true
+      # 是否自动注入请求ID
+      auto-inject-request-id: true
+      # 是否自动注入追踪ID
+      auto-inject-trace-id: true
+      # 自定义MDC字段
+      custom-fields:
+        - userId
+        - sessionId
+        - clientIp
+    
+    # 敏感字段脱敏配置
+    masking:
+      enabled: true
+      # 需要脱敏的字段
+      fields:
+        - password
+        - idCard
+        - phone
+        - email
+        - bankCard
+        - creditCard
+    
+    # 日志限流配置
+    rate-limit:
+      enabled: true
+      # 最大QPS（每秒查询数）
+      max-qps: 1000
+      # 采样率（0.0-1.0）
+      sampling-rate: 1.0
+      # 是否在新秒开始时重置计数器
+      reset-on-new-second: true
+
+# 日志级别配置
+logging:
+  level:
+    com.example.enhancedlogging: DEBUG
+    org.springframework.web: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
