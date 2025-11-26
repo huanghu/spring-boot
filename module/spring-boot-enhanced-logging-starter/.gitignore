@@ -1,0 +1,80 @@
+# Maven build output
+target/
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Log files
+logs/
+*.log
+*.log.*
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Maven dependency directories
+.mvn/
+
+# Java class files
+*.class
+
+# Eclipse project files
+.project
+.classpath
+.settings/
+
+# Gradle files (if any)
+build/
+.gradle/
+gradle.properties
+
+# Docker files
+Dockerfile
+.dockerignore
+
+# Kubernetes files
+*.yaml
+*.yml
+*.json
+
+# Database files
+*.db
+*.sql
+*.sql.gz
+
+# Documentation files (if generated)
+docs/
+apidocs/
+
+# Test files
+*.testresult
+*.coverage
+
+# Misc
+.cache/
+.travis.yml
+Jenkinsfile
+.gitattributes
