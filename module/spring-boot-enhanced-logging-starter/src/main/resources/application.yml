@@ -1,0 +1,49 @@
+# Enhanced Logging Configuration Example
+
+# General configuration
+enhanced:
+  logging:
+    enabled: true
+    output:
+      # Enabled output targets: CONSOLE, FILE, HTTP
+      enabled-targets: [CONSOLE, FILE]
+      # Log format: JSON, TEXT, COMPACT
+      format: TEXT
+      console:
+        enabled: true
+        pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
+      file:
+        enabled: true
+        path: "logs/application.log"
+        pattern: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"
+        max-file-size: 10 # MB
+        max-history: 7 # days
+      http:
+        enabled: false
+        url: "http://localhost:8080/logs"
+        method: "POST"
+        connect-timeout: 5000 # ms
+        read-timeout: 5000 # ms
+        headers:
+          Authorization: "Bearer token123"
+    mdc:
+      enabled: true
+      inject-request-id: true
+      inject-timestamp: true
+      inject-thread: true
+      inject-trace-id: true
+      inject-span-id: true
+      custom-fields:
+        application: "example-app"
+        environment: "development"
+    sensitive:
+      enabled: true
+      # Custom fields to mask: key -> regex pattern
+      fields:
+        password: "password=([^&]+)"
+        idCard: "idCard=(\\d{6})\\d{8}(\\d{4})"
+        phone: "phone=(\\d{3})\\d{4}(\\d{4})"
+    sampling:
+      enabled: false
+      rate: 1.0 # 0.0 to 1.0
+      max-qps: 1000
