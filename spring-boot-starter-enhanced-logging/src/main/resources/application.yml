@@ -1,0 +1,35 @@
+# 增强型日志系统配置示例
+spring:
+  enhanced-logging:
+    enabled: true
+    format: JSON # 日志输出格式：JSON、TEXT
+    enabled-targets: # 启用的日志输出目标
+      - CONSOLE
+      - FILE
+      - HTTP
+    file:
+      path: logs/enhanced-%d.log # 日志文件路径，%d 会被替换为当前日期
+      max-size: 100 # 日志文件最大大小（MB）
+      max-history: 30 # 日志文件保留天数
+    http:
+      url: http://localhost:8080/api/logs # HTTP 推送端点 URL
+      timeout: 5000 # HTTP 推送超时时间（毫秒）
+      batch-size: 100 # HTTP 推送批处理大小
+    mdc:
+      enabled: true # 启用 MDC 自动注入
+      custom-fields: # 自定义 MDC 字段
+        app-name: my-application
+        environment: production
+    sensitive:
+      enabled: true # 启用脱敏处理
+      fields: # 脱敏字段列表
+        - password
+        - idCard
+        - phone
+        - email
+      patterns: # 自定义脱敏正则表达式
+        "(\d{16})(\d{8})": "$1********"
+    rate-limiter:
+      enabled: true # 启用限流
+      qps: 1000 # QPS 限制
+      sample-rate: 0.8 # 采样率（0.0 - 1.0）
