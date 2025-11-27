@@ -1,0 +1,57 @@
+# 增强型日志系统配置示例
+spring:
+  enhanced:
+    logging:
+      # 启用增强型日志系统
+      enabled: true
+      
+      # 输出格式：json 或 text
+      output-format: json
+      
+      # 是否启用美化输出（仅对JSON格式有效）
+      pretty-print: true
+      
+      # 日期格式
+      date-format: yyyy-MM-dd HH:mm:ss.SSS
+      
+      # 输出目标：console, file, http（可同时指定多个）
+      output-targets: console, file
+      
+      # 文件输出配置
+      file-path: logs/enhanced.log
+      
+      # HTTP输出配置
+      http-endpoint: http://localhost:8080/api/logs
+      http-connect-timeout: 5000
+      http-read-timeout: 10000
+      http-authorization: Bearer your-token-here
+      
+      # MDC配置
+      mdc:
+        enabled: true
+        include-request-id: true
+        include-timestamp: true
+        include-thread: true
+        include-trace-id: true
+        include-span-id: true
+        custom-fields:
+          - application: my-app
+          - environment: production
+      
+      # 脱敏配置
+      masker:
+        enabled: true
+        default-fields: password, idCard, phone
+        custom-rules:
+          email:
+            pattern: '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}'
+            replacement: '***@***'
+          bankCard:
+            pattern: '\d{16,19}'
+            replacement: '**** **** **** \d{4}'
+      
+      # 限流配置
+      rate:
+        enabled: false
+        qps: 100
+        sampling-rate: 0.1
