@@ -1,0 +1,4 @@
+# Auto Configuration
+# 这里注册我们的自动配置类，让Spring Boot能够自动发现并加载
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.example.redis.autoconfigure.DemoRedisAutoConfiguration
