@@ -1,0 +1,39 @@
+{
+  "groups": [
+    {
+      "name": "management.endpoint.app-overview",
+      "type": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties",
+      "sourceType": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties"
+    },
+    {
+      "name": "management.endpoint.app-overview.exposure",
+      "type": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties$ExposureOptions",
+      "sourceType": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties",
+      "sourceMethod": "getExposure()"
+    }
+  ],
+  "properties": [
+    {
+      "name": "management.endpoint.app-overview.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable the endpoint.",
+      "defaultValue": true,
+      "sourceType": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties"
+    },
+    {
+      "name": "management.endpoint.app-overview.exposure.show-profiles",
+      "type": "java.lang.Boolean",
+      "description": "Whether to show active profiles in the response.",
+      "defaultValue": false,
+      "sourceType": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties$ExposureOptions"
+    },
+    {
+      "name": "management.endpoint.app-overview.exposure.show-version",
+      "type": "java.lang.Boolean",
+      "description": "Whether to show version information in the response.",
+      "defaultValue": false,
+      "sourceType": "org.springframework.boot.actuate.overview.AppOverviewEndpointProperties$ExposureOptions"
+    }
+  ],
+  "hints": []
+}
