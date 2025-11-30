@@ -2,6 +2,24 @@
   "groups": [],
   "properties": [
     {
+      "name": "management.endpoint.app-overview.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable the app-overview endpoint.",
+      "defaultValue": true
+    },
+    {
+      "name": "management.endpoint.app-overview.show-version",
+      "type": "java.lang.Boolean",
+      "description": "Whether to show the application version in the endpoint response.",
+      "defaultValue": true
+    },
+    {
+      "name": "management.endpoint.app-overview.show-profiles",
+      "type": "java.lang.Boolean",
+      "description": "Whether to show the active Spring profiles in the endpoint response.",
+      "defaultValue": true
+    },
+    {
       "name": "info",
       "type": "java.util.Map<java.lang.String,java.lang.Object>",
       "description": "Arbitrary properties to add to the info endpoint."
