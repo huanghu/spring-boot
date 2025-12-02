@@ -1,0 +1,240 @@
+= Configuration Snapshot Feature
+
+The Configuration Snapshot feature allows you to log a snapshot of your application's configuration on startup, including active profiles and specific configuration properties.
+
+== Overview
+
+This feature provides:
+
+- **Automatic configuration logging**: Logs a snapshot of your application's configuration on startup
+- **Configurable output**: Can log to console or file
+- **Selective property logging**: Only logs the properties you explicitly specify
+- **Security-first approach**: Sensitive information is not logged unless explicitly included
+- **JSON output**: Formatted JSON output for easy parsing and viewing
+
+== Configuration
+
+The feature is disabled by default. To enable it, set:
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+----
+
+=== Configuration Properties
+
+[cols="a,a,a,a,a"]
+|===
+|Property
+|Type
+|Default
+|Description
+
+|`spring.config-snapshot.enabled`
+|`boolean`
+|`false`
+|Whether to enable the configuration snapshot feature.
+
+|`spring.config-snapshot.log-to`
+|`string`
+|`console`
+|Where to log the snapshot. Can be `console` or `file`.
+
+|`spring.config-snapshot.include`
+|`list<string>`
+|`[]`
+|List of property keys to include in the snapshot. If empty, only active profiles will be logged.
+
+|`spring.config-snapshot.file-path`
+|`string`
+|`config-snapshot-<timestamp>.log`
+|Path to the log file when `log-to` is `file`.
+|===
+
+=== Example Configuration
+
+[source,properties]
+----
+# Enable configuration snapshot
+spring.config-snapshot.enabled=true
+
+# Log to console
+spring.config-snapshot.log-to=console
+
+# Include specific properties
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.datasource.url,
+  spring.datasource.username,
+  spring.cache.enabled,
+  spring.application.name
+----
+
+=== Example Output
+
+[source,json]
+----
+{
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "activeProfiles": ["dev", "test"],
+  "properties": {
+    "spring.profiles.active": "dev,test",
+    "spring.datasource.url": "jdbc:postgresql://localhost:5432/testdb",
+    "spring.datasource.username": "testuser",
+    "spring.cache.enabled": "true",
+    "spring.application.name": "test-application"
+  }
+}
+----
+
+== Usage
+
+=== Basic Usage
+
+The simplest way to use this feature is to enable it and specify the properties you want to log:
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.datasource.url,
+  spring.application.name
+----
+
+=== Logging to File
+
+To log to a file instead of the console:
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.log-to=file
+spring.config-snapshot.file-path=logs/config-snapshot.log
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.datasource.url
+----
+
+=== Logging All Properties
+
+You can use wildcards to log all properties under a specific prefix:
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.include=
+  spring.datasource.*,
+  spring.jpa.*,
+  spring.server.*
+----
+
+== Security Considerations
+
+- **Sensitive information**: The feature will log any properties you explicitly include, including sensitive information like passwords. Be careful when specifying the `include` list.
+- **Default behavior**: By default, the feature is disabled and no properties are logged.
+- **Empty include list**: If `include` is empty, only active profiles will be logged.
+
+== Best Practices
+
+1. **Be selective**: Only include the properties you actually need to log
+2. **Avoid sensitive data**: Never include properties that contain passwords, API keys, or other sensitive information
+3. **Use environment-specific configuration**: Enable this feature only in development or staging environments
+4. **Test thoroughly**: Make sure the feature works as expected in your environment
+
+== Troubleshooting
+
+=== No Output
+
+- Check that `spring.config-snapshot.enabled` is set to `true`
+- Verify that the `include` list contains valid property keys
+- Check the application logs for any errors
+
+=== File Not Created
+
+- Ensure the directory exists and the application has write permissions
+- Check the application logs for file-related errors
+
+=== Properties Not Logged
+
+- Verify that the properties exist in the application's environment
+- Check that the property keys in the `include` list match exactly
+- Ensure the properties are available at the time the snapshot is taken
+
+== Advanced Usage
+
+=== Customizing the Output Format
+
+The output is always JSON formatted. If you need a different format, you can:
+
+1. Log to a file and then process the JSON output
+2. Create a custom implementation of `ConfigurationSnapshotService`
+
+=== Programmatic Access
+
+You can access the configuration snapshot programmatically by autowiring the `ConfigurationSnapshotService`:
+
+[source,java]
+----
+@Autowired
+private ConfigurationSnapshotService snapshotService;
+
+// Generate snapshot
+Map<String, Object> snapshot = snapshotService.generateSnapshot(environment);
+
+// Log snapshot
+snapshotService.logSnapshot(snapshot);
+----
+
+=== Integration with Monitoring Tools
+
+The JSON output format makes it easy to integrate with monitoring and logging tools:
+
+- **ELK Stack**: Parse the JSON output in Elasticsearch
+- **Prometheus**: Export snapshot metrics
+- **Grafana**: Visualize configuration changes over time
+
+== Migration Guide
+
+=== From Manual Logging
+
+If you were previously logging configuration manually, you can replace your custom code with:
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.include=
+  # Add the properties you were previously logging
+----
+
+=== From 1.x to 2.x
+
+No migration is needed - the feature is backward compatible.
+
+== Known Limitations
+
+- **Property resolution**: The snapshot is taken after property resolution, so placeholder values will be resolved
+- **Dynamic properties**: Properties that change after startup will not be included in the snapshot
+- **Encrypted properties**: Encrypted properties will be logged in their encrypted form
+
+== Future Enhancements
+
+Potential future enhancements include:
+
+- Support for logging configuration changes
+- Integration with Spring Boot Actuator
+- More output formats (YAML, XML)
+- Configuration change notifications
+- Integration with distributed tracing systems
+
+== Support
+
+For questions and support:
+
+- Check the Spring Boot documentation
+- Ask on Stack Overflow with the `spring-boot` tag
+- Report issues on GitHub
+
+== License
+
+This feature is part of Spring Boot and is released under the Apache License 2.0.
