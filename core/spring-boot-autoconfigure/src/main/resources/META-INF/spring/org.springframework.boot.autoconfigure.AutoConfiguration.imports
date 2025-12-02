@@ -5,6 +5,7 @@ org.springframework.boot.autoconfigure.context.ConfigurationPropertiesAutoConfig
 org.springframework.boot.autoconfigure.context.LifecycleAutoConfiguration
 org.springframework.boot.autoconfigure.context.MessageSourceAutoConfiguration
 org.springframework.boot.autoconfigure.context.PropertyPlaceholderAutoConfiguration
+org.springframework.boot.autoconfigure.context.ConfigurationSnapshotAutoConfiguration
 org.springframework.boot.autoconfigure.info.ProjectInfoAutoConfiguration
 org.springframework.boot.autoconfigure.jmx.JmxAutoConfiguration
 org.springframework.boot.autoconfigure.ssl.SslAutoConfiguration

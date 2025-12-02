@@ -283,6 +283,23 @@
       "type": "java.lang.Boolean",
       "description": "Whether to use virtual threads.",
       "defaultValue": false
+    },
+    {
+      "name": "spring.config-snapshot.enabled",
+      "type": "java.lang.Boolean",
+      "description": "Whether to enable configuration snapshot logging on application startup.",
+      "defaultValue": false
+    },
+    {
+      "name": "spring.config-snapshot.log-to",
+      "type": "java.lang.String",
+      "description": "Destination for configuration snapshot logging (console or file).",
+      "defaultValue": "console"
+    },
+    {
+      "name": "spring.config-snapshot.include",
+      "type": "java.util.List<java.lang.String>",
+      "description": "List of property keys to include in the configuration snapshot. If empty, only active profiles will be logged."
     }
   ],
   "hints": [

@@ -1,0 +1,259 @@
+= Configuration Snapshot Feature
+
+== Overview
+
+The Configuration Snapshot feature provides an easy way to log a snapshot of your Spring Boot application's configuration on startup. This includes active profiles and specific configuration properties.
+
+== Key Features
+
+- **Automatic logging**: Logs configuration snapshot on application startup
+- **Configurable output**: Console or file logging
+- **Selective property logging**: Only log what you need
+- **Security-first**: Sensitive data not logged unless explicitly included
+- **JSON format**: Easy to parse and integrate with monitoring tools
+
+== Quick Start
+
+=== 1. Enable the feature
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+----
+
+=== 2. Configure what to log
+
+[source,properties]
+----
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.datasource.url,
+  spring.application.name
+----
+
+=== 3. Run your application
+
+The configuration snapshot will be logged on startup.
+
+== Example Output
+
+[source,json]
+----
+{
+  "timestamp": "2024-01-15T10:30:00.000Z",
+  "activeProfiles": ["dev", "test"],
+  "properties": {
+    "spring.profiles.active": "dev,test",
+    "spring.datasource.url": "jdbc:postgresql://localhost:5432/testdb",
+    "spring.application.name": "test-application"
+  }
+}
+----
+
+== Configuration Reference
+
+=== Core Properties
+
+[cols="a,a,a,a"]
+|===
+|Property
+|Default
+|Description
+
+|`spring.config-snapshot.enabled`
+|`false`
+|Enable/disable the feature
+
+|`spring.config-snapshot.log-to`
+|`console`
+|Output destination: `console` or `file`
+
+|`spring.config-snapshot.include`
+|`[]`
+|List of properties to include
+
+|`spring.config-snapshot.file-path`
+|`config-snapshot-<timestamp>.log`
+|File path when logging to file
+|===
+
+=== Advanced Configuration
+
+[source,properties]
+----
+# Log to file
+spring.config-snapshot.log-to=file
+spring.config-snapshot.file-path=logs/config-snapshot.log
+
+# Use wildcards
+spring.config-snapshot.include=
+  spring.datasource.*,
+  spring.jpa.*,
+  spring.server.*
+----
+
+== Security
+
+- **Sensitive data**: Only logged if explicitly included
+- **Default**: Disabled, no data logged
+- **Best practice**: Never include passwords or API keys
+
+== Use Cases
+
+=== Development
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.datasource.url,
+  spring.server.port
+----
+
+=== Production Monitoring
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.log-to=file
+spring.config-snapshot.file-path=/var/log/app/config-snapshot.log
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.application.name,
+  spring.server.port
+----
+
+=== Troubleshooting
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.datasource.*,
+  spring.jpa.*,
+  spring.security.*
+----
+
+== Integration
+
+=== With ELK Stack
+
+[source,properties]
+----
+spring.config-snapshot.enabled=true
+spring.config-snapshot.log-to=file
+spring.config-snapshot.file-path=/var/log/app/config-snapshot.json
+spring.config-snapshot.include=
+  spring.profiles.active,
+  spring.application.name,
+  spring.datasource.url
+----
+
+=== With Prometheus
+
+[source,java]
+----
+@Autowired
+private ConfigurationSnapshotService snapshotService;
+
+@Autowired
+private Environment environment;
+
+@PostConstruct
+public void exportSnapshotMetrics() {
+    Map<String, Object> snapshot = snapshotService.generateSnapshot(environment);
+    // Export to Prometheus
+}
+----
+
+== Best Practices
+
+1. **Be selective**: Only log what you need
+2. **Avoid sensitive data**: Never include passwords
+3. **Use environment-specific config**: Enable only where needed
+4. **Test thoroughly**: Verify in your environment
+5. **Monitor output**: Check logs for errors
+
+== Troubleshooting
+
+=== No output
+
+- Check `spring.config-snapshot.enabled=true`
+- Verify `include` list has valid properties
+- Check application logs for errors
+
+=== File not created
+
+- Ensure directory exists and writable
+- Check file permissions
+- Verify file path is correct
+
+=== Properties not logged
+
+- Check property names match exactly
+- Ensure properties exist in environment
+- Verify snapshot is taken after property resolution
+
+== API Reference
+
+=== ConfigurationSnapshotService
+
+[source,java]
+----
+public interface ConfigurationSnapshotService {
+    
+    /**
+     * Generate configuration snapshot
+     */
+    Map<String, Object> generateSnapshot(Environment environment);
+    
+    /**
+     * Log configuration snapshot
+     */
+    void logSnapshot(Map<String, Object> snapshot);
+    
+    /**
+     * Generate and log snapshot
+     */
+    void generateAndLogSnapshot(Environment environment);
+}
+----
+
+=== ConfigurationSnapshotProperties
+
+[source,java]
+----
+@ConfigurationProperties(prefix = "spring.config-snapshot")
+public class ConfigurationSnapshotProperties {
+    
+    private boolean enabled = false;
+    private String logTo = "console";
+    private List<String> include = Collections.emptyList();
+    private String filePath = "config-snapshot-<timestamp>.log";
+    
+    // Getters and setters
+}
+----
+
+== Contributing
+
+To contribute to this feature:
+
+1. Fork the Spring Boot repository
+2. Create a feature branch
+3. Make your changes
+4. Add tests
+5. Submit a pull request
+
+== License
+
+Apache License 2.0
+
+== Support
+
+- Documentation: https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/
+- Issues: https://github.com/spring-projects/spring-boot/issues
+- Stack Overflow: https://stackoverflow.com/questions/tagged/spring-boot
+- Gitter: https://gitter.im/spring-projects/spring-boot
