@@ -30,7 +30,7 @@ dependencies {
 	compileOnly("com.google.code.findbugs:jsr305")
 
 	optional(project(":core:spring-boot-autoconfigure"))
-	optional(project(":module:spring-boot-actuator-autoconfigure"))
+	optional(project(":module:spring-boot-actuator"))
 	optional("io.projectreactor:reactor-core")
 	optional("com.fasterxml.jackson.core:jackson-annotations")
 
