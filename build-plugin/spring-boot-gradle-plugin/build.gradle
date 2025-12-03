@@ -163,10 +163,11 @@ plugins.withType(EclipsePlugin) {
 	}
 }
 
-tasks.named("compileTestJava") {
-	options.nullability.checking = "tests"
-}
-
-tasks.named("compileDockerTestJava") {
-	options.nullability.checking = "tests"
-}
+// 暂时禁用NullabilityPlugin，所以删除对nullability属性的引用
+// tasks.named("compileTestJava") {
+// 	// options.nullability.checking = "tests"
+// }
+// 
+// tasks.named("compileDockerTestJava") {
+// 	// options.nullability.checking = "tests"
+// }

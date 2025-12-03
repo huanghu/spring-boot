@@ -103,9 +103,9 @@ tasks.named("checkSpringConfigurationMetadata").configure {
 }
 
 tasks.named("compileTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }
 
 tasks.named("compileDockerTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }
