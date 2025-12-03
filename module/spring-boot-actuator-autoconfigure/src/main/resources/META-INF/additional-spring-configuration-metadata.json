@@ -405,6 +405,18 @@
         "reason": "Wavefront is end-of-life.",
         "since": "4.0.0"
       }
+    },
+    {
+      "name": "management.endpoint.app-overview.show-application",
+      "type": "java.lang.Boolean",
+      "description": "Whether to show application name and version information in the app-overview endpoint.",
+      "defaultValue": true
+    },
+    {
+      "name": "management.endpoint.app-overview.show-profiles",
+      "type": "java.lang.Boolean",
+      "description": "Whether to show active profiles in the app-overview endpoint.",
+      "defaultValue": true
     }
   ],
   "hints": [
