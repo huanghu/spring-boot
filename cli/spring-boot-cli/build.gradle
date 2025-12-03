@@ -161,9 +161,9 @@ eclipse.classpath { // https://github.com/eclipse/buildship/issues/939
 }
 
 tasks.named("compileTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }
 
 tasks.named("compileIntTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }

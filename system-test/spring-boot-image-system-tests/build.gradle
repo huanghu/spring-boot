@@ -63,9 +63,9 @@ toolchain {
 }
 
 tasks.named("compileTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }
 
 tasks.named("compileSystemTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }

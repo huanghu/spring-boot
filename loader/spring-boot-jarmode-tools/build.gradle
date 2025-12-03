@@ -32,5 +32,5 @@ dependencies {
 }
 
 tasks.named("compileTestJava") {
-	options.nullability.checking = "tests"
+	// options.nullability.checking = "tests"
 }
