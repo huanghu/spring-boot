@@ -1,0 +1,35 @@
+{
+  "groups": [
+    {
+      "name": "spring.config-snapshot",
+      "type": "org.springframework.boot.autoconfigure.context.ConfigSnapshotProperties",
+      "sourceType": "org.springframework.boot.autoconfigure.context.ConfigSnapshotProperties"
+    }
+  ],
+  "properties": [
+    {
+      "name": "spring.config-snapshot.enabled",
+      "type": "java.lang.Boolean",
+      "description": "启用配置快照功能",
+      "sourceType": "org.springframework.boot.autoconfigure.context.ConfigSnapshotProperties",
+      "defaultValue": false
+    },
+    {
+      "name": "spring.config-snapshot.include",
+      "type": "java.util.List<java.lang.String>",
+      "description": "需要包含在配置快照中的属性列表",
+      "sourceType": "org.springframework.boot.autoconfigure.context.ConfigSnapshotProperties"
+    },
+    {
+      "name": "spring.config-snapshot.log-to",
+      "type": "java.lang.String",
+      "description": "配置快照输出位置，可以是console或file",
+      "sourceType": "org.springframework.boot.autoconfigure.context.ConfigSnapshotProperties",
+      "defaultValue": "console"
+    }
+  ],
+  "hints": [],
+  "ignored": {
+    "properties": []
+  }
+}
